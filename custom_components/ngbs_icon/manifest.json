@@ -4,9 +4,9 @@
   "codeowners": ["@sethyx"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/sethyx/ngbs_icon_hacs",
+  "documentation": "https://github.com/iMajna/ngbs_icon_hacs",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/sethyx/ngbs_icon_hacs/issues",
+  "issue_tracker": "https://github.com/iMajna/ngbs_icon_hacs/issues",
   "loggers": ["pymodbus"],
   "requirements": ["pymodbus>=3.10.0"],
   "version": "1.6.0"
