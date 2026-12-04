@@ -40,7 +40,7 @@ class IconClimate(IconThermostatEntity, ClimateEntity):
     """A thermostat exposed as a climate entity."""
 
     _attr_name = None
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = 0.5
     _attr_min_temp = 5
     _attr_max_temp = 35
@@ -68,7 +68,7 @@ class IconClimate(IconThermostatEntity, ClimateEntity):
         return bool(self._thermostat and self._thermostat["cooling"])
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return the measured temperature."""
         return self._thermostat["temp"] if self._thermostat else None
 
@@ -78,9 +78,25 @@ class IconClimate(IconThermostatEntity, ClimateEntity):
         return self._thermostat["rh"] if self._thermostat else None
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         """Return the active setpoint."""
         return self._thermostat["target"] if self._thermostat else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return what explains this thermostat's demand."""
+        thermostat = self._thermostat
+        if thermostat is None:
+            return None
+        return {
+            "demand_off_temperature": thermostat.get("demand_off_temp"),
+            "second_loop_offset": thermostat.get(
+                "second_loop_cooling_offset"
+                if self._is_cooling
+                else "second_loop_heating_offset"
+            ),
+            "time_program": thermostat.get("program_active"),
+        }
 
     @property
     def hvac_mode(self) -> HVACMode:
