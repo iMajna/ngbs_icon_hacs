@@ -40,7 +40,7 @@ class IconClimate(IconThermostatEntity, ClimateEntity):
     """A thermostat exposed as a climate entity."""
 
     _attr_name = None
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = 0.5
     _attr_min_temp = 5
     _attr_max_temp = 35
@@ -68,7 +68,7 @@ class IconClimate(IconThermostatEntity, ClimateEntity):
         return bool(self._thermostat and self._thermostat["cooling"])
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return the measured temperature."""
         return self._thermostat["temp"] if self._thermostat else None
 
@@ -78,7 +78,7 @@ class IconClimate(IconThermostatEntity, ClimateEntity):
         return self._thermostat["rh"] if self._thermostat else None
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         """Return the active setpoint."""
         return self._thermostat["target"] if self._thermostat else None
 
