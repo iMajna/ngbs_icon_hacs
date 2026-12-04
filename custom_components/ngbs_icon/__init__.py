@@ -21,7 +21,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: IconConfigEntry) -> bool
     for icon_key, icon in coordinator.data["icons"].items():
         device = dev_reg.async_get_or_create(
             config_entry_id=entry.entry_id,
-            **icon_device_info(coordinator.sysid, icon_key, icon.get("firmware")),
+            **icon_device_info(
+                coordinator.sysid, icon_key, icon.get("firmware")
+            ).as_dict(),
         )
         coordinator.icon_device_ids[icon_key] = device.id
 

@@ -10,10 +10,6 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import DOMAIN, MANUFACTURER
 from .coordinator import IconDataUpdateCoordinator
 
-# HA 2026.8 deprecated DeviceInfo's `via_device` identifier tuple in favour of
-# `via_device_id`; older cores only accept the former.
-_SUPPORTS_VIA_DEVICE_ID = "via_device_id" in DeviceInfo.__annotations__
-
 
 def icon_device_info(
     sysid: str, icon_key: str, firmware: int | None = None
@@ -42,10 +38,8 @@ def thermostat_device_info(
         model="iCON thermostat",
         name=name or f"Thermostat {thermostat_id}",
     )
-    if not _SUPPORTS_VIA_DEVICE_ID:
-        info["via_device"] = (DOMAIN, f"{sysid}_icon{icon_key}")
-    elif icon_device_id is not None:
-        info["via_device_id"] = icon_device_id
+    if icon_device_id is not None:
+        info.via_device_id = icon_device_id
     return info
 
 
